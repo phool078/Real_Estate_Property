@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StaySmart - Complete Setup Guide</title>
+    <style>
+        body { font-family: 'Poppins', Arial; background: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        h2 { color: #764ba2; margin-top: 30px; }
+        .checklist { background: #f9f9f9; padding: 15px; border-left: 4px solid #667eea; margin: 15px 0; }
+        .checklist li { margin: 10px 0; }
+        .code-block { background: #f0f0f0; padding: 15px; border-radius: 5px; font-family: monospace; overflow-x: auto; margin: 10px 0; border-left: 3px solid #ec4899; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .warning { color: #ff9800; font-weight: bold; }
+        .links { background: #e3f2fd; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        .links a { display: inline-block; margin: 10px 10px 10px 0; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; }
+        .links a:hover { background: #764ba2; }
+        .steps { counter-reset: step-counter; }
+        .step { counter-increment: step-counter; margin: 20px 0; padding: 15px; background: #f9f9f9; border-left: 4px solid #667eea; }
+        .step::before { content: "Step " counter(step-counter) ": "; font-weight: bold; color: #667eea; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚀 StaySmart Complete Setup Guide</h1>
+    <p>Follow these steps carefully to get your StaySmart application running.</p>
+    
+    <h2>✓ Pre-Setup Checklist</h2>
+    <div class="checklist">
+        <ul>
+            <li>☐ XAMPP is installed on your computer</li>
+            <li>☐ Project folder is in: <code>C:\xampp\htdocs\real_estate</code></li>
+            <li>☐ You have admin access to your computer</li>
+        </ul>
+    </div>
+    
+    <h2>🔧 Setup Steps</h2>
+    <div class="steps">
+        <div class="step">
+            <strong>Start XAMPP Services</strong>
+            <ul>
+                <li>Open XAMPP Control Panel</li>
+                <li>Click <span class="code">Start</span> next to MySQL (should turn green)</li>
+                <li>Click <span class="code">Start</span> next to Apache (should turn green)</li>
+                <li>Wait 5 seconds for both to fully start</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <strong>Import Database Files</strong>
+            <ol>
+                <li>Go to: <a href="http://localhost/phpmyadmin" target="_blank" style="color: #667eea;">http://localhost/phpmyadmin</a></li>
+                <li>You should see the phpMyAdmin interface</li>
+                <li>Click the <span class="code">Import</span> tab at the top</li>
+                <li>Click <span class="code">Choose File</span></li>
+                <li>Navigate to: <code>C:\xampp\htdocs\real_estate\database</code></li>
+                <li>Select: <code class="success">staysmart_database.sql</code></li>
+                <li>Click <span class="code">Go</span> button</li>
+                <li>⏳ Wait for success message (you should see <span class="success">✓ Import has been successful</span>)</li>
+                <li>Repeat steps 3-8 but with: <code class="success">sample_data.sql</code></li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <strong>Verify Everything Works</strong>
+            <ul>
+                <li>Click: <a href="test-php.php" target="_blank" style="color: #667eea;">Test PHP Connection</a></li>
+                <li>You should see: <span class="success">✓ PHP is Working!</span></li>
+                <li>If NOT, there's a PHP configuration issue</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <strong>Test Database Connection</strong>
+            <ul>
+                <li>Click: <a href="test-db.php" target="_blank" style="color: #667eea;">Test Database Connection</a></li>
+                <li>You should see all tables with records:</li>
+                <div class="code-block">
+✓ Database Connected!
+
+Users: 45 records
+Properties: 55 records
+Hotels: 30 records
+etc...
+                </div>
+                <li>If you see <span class="error">✗ Connection Failed</span>, the database wasn't imported</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <strong>Access the Website</strong>
+            <ul>
+                <li>Go to: <a href="http://localhost/real_estate/" target="_blank" style="color: #667eea;">http://localhost/real_estate/</a></li>
+                <li>You should see the StaySmart home page</li>
+                <li>If you see an error message, it will tell you what's wrong</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h2>🆘 Troubleshooting</h2>
+    
+    <h3><span class="error">Error: "Internal Server Error"</span></h3>
+    <div class="code-block">
+Solution:
+1. Check if MySQL is running in XAMPP Control Panel (should be green)
+2. Check if database was imported successfully
+3. Restart both MySQL and Apache
+4. Check the error log: <a href="error-log.php">View Error Log</a>
+    </div>
+    
+    <h3><span class="error">Error: "Database Connection Error"</span></h3>
+    <div class="code-block">
+Solution:
+1. Make sure MySQL is running
+2. Import the database files (staysmart_database.sql first, then sample_data.sql)
+3. In phpMyAdmin, verify the 'staysmart' database exists
+4. Check the database test page: <a href="test-db.php">Test Database</a>
+    </div>
+    
+    <h3><span class="error">Error: "Not Found" or blank page</span></h3>
+    <div class="code-block">
+Solution:
+1. Make sure Apache is running in XAMPP Control Panel
+2. Verify the folder is at: C:\xampp\htdocs\real_estate
+3. Try accessing: http://localhost/real_estate/ok.php
+4. Clear your browser cache (Ctrl + Shift + Delete)
+    </div>
+    
+    <h2>📱 Quick Access Links</h2>
+    <div class="links">
+        <a href="http://localhost/">→ XAMPP Dashboard</a>
+        <a href="http://localhost/phpmyadmin">→ phpMyAdmin</a>
+        <a href="test-php.php">→ Test PHP</a>
+        <a href="test-db.php">→ Test Database</a>
+        <a href="error-log.php">→ Error Log</a>
+        <a href="http://localhost/real_estate/">→ StaySmart Home</a>
+    </div>
+    
+    <h2>📊 Database Information</h2>
+    <div class="code-block">
+Database Name: staysmart
+Host: localhost
+User: root
+Password: (empty)
+
+Tables Created:
+✓ users (45+ records)
+✓ properties (55+ records)
+✓ hotels (30+ records)
+✓ bookings (50+ records)
+✓ roommates (30+ records)
+✓ reviews (50+ records)
+✓ tourist_places (40+ records)
+✓ and more...
+    </div>
+    
+    <h2>📝 Default Admin Credentials</h2>
+    <div class="code-block">
+Email: admin@staysmart.com
+Password: admin123
+
+Note: All sample users have password: password123
+    </div>
+    
+    <hr style="margin-top: 40px;">
+    <p style="text-align: center; color: #666;">
+        <strong>Need help?</strong> Check the test pages or view the error log for detailed information.
+    </p>
+</div>
+</body>
+</html>
